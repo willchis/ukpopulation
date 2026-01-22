@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UK Population Radius Analysis</title>
+
+    <!-- Leaflet CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div id="map"></div>
+
+    <div class="controls-panel">
+                <div class="panel-header">
+                    <h2>UK Population Analysis</h2>
+                    <p>Click map or enter coordinates</p>
+                </div>
+
+                <div class="control-section">
+                    <h3>Location</h3>
+                    <div class="input-group">
+                        <label for="latitude">Latitude:</label>
+                        <input type="number" id="latitude" step="0.0001" min="-90" max="90" placeholder="51.5074">
+                    </div>
+                    <div class="input-group">
+                        <label for="longitude">Longitude:</label>
+                        <input type="number" id="longitude" step="0.0001" min="-180" max="180" placeholder="-0.1278">
+                    </div>
+                </div>
+
+                <div class="control-section">
+                    <h3>Radius</h3>
+                    <div class="input-group">
+                        <label for="radius">Radius (meters):</label>
+                        <input type="number" id="radius" min="100" max="100000" value="5000" step="100">
+                    </div>
+                    <div class="input-group">
+                        <label for="radius-slider">Quick adjust:</label>
+                        <input type="range" id="radius-slider" min="500" max="50000" value="5000" step="500">
+                        <span id="radius-display">5000m (5.0km)</span>
+                    </div>
+                </div>
+
+                <button id="analyze-btn" class="analyze-button">Analyze Population</button>
+
+                <div id="results" class="results-section" style="display: none;">
+                    <h3>Results</h3>
+                    <div class="result-item">
+                        <span class="result-label">Population:</span>
+                        <span id="result-population" class="result-value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Area:</span>
+                        <span id="result-area" class="result-value">-</span>
+                    </div>
+                    <div class="result-item">
+                        <span class="result-label">Density:</span>
+                        <span id="result-density" class="result-value">-</span>
+                    </div>
+                </div>
+
+                <div id="error" class="error-message" style="display: none;"></div>
+
+                <div id="loading" class="loading-message" style="display: none;">
+                    Analyzing...
+                </div>
+
+                <div class="panel-footer">
+                    <p>Data: UK Population 2025 (100m resolution)</p>
+                </div>
+            </div>
+
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='map.js') }}"></script>
+</body>
+</html>
